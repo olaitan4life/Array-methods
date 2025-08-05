@@ -1,0 +1,378 @@
+
+//ARRAY.FROM
+
+// 🔍 What is Array.from()?
+// Array.from() creates a new array from:
+
+// an array-like object (like a string or NodeList),
+
+// or an iterable (like a Set),
+
+// and optionally transforms each element using a mapping function.
+
+// ✅ Real-World Example (E-commerce: Star Ratings)
+// 💬 Scenario:
+// You're building a product review system, and you want to display 5 stars, some filled (⭐) and some empty (☆) based on the product's rating.
+
+// 👨‍💻 Code using Array.from():
+// const rating = 3;
+
+// const stars = Array.from({ length: 5 }, (_, i) => {
+//   return i < rating ? "⭐" : "☆";
+// });
+
+// console.log(stars.join("")); // ⭐⭐⭐☆☆
+// 🧾 Explanation:
+// Array.from({ length: 5 }) creates an array with 5 empty items.
+
+// (_, i) => i < rating ? "⭐" : "☆" fills it based on the rating.
+
+// You get a visual star rating like ⭐⭐⭐☆☆.
+// const arr = "hello"
+// const strn = Array.from(arr)
+// console.log(strn)
+
+// const double = (2,3,4)
+// const doubled = Array.from([double] ,x => x+x )
+// console.log(doubled)
+
+// const doubled = Array.from([2,3,4], x => x*2)
+// console.log(doubled)
+
+
+//Array.Fromasyn()
+//  const number = [2,3,4,5,6]
+
+//  Array.fromAsync(number, async(num)=>{
+//   return num*2
+//  }).then(console.log)
+
+//  const urls =["hjfgjkhjhhhjjhghjhj","hjfgjkhjhhhjjhghjhj","hjfgjkhjhhhjjhghjhj","https://jsonplaceholder.typicode.com/todo/2"];
+//  Array.fromAsync(urls, async(url)=>{
+//   const res = await fetch(url)
+//   return res.json()
+//  }).then(console.log)
+
+ //Array.isArray()
+
+//  const check = Array.isArray([1,2,3])
+//  console.log(check)
+
+//  Array.of()
+
+// The Array.of() static method creates a new Array instance from a variable number of arguments, 
+// regardless of number or type of the arguments.
+
+
+//Array.prototype.at()
+
+// const arr = [2,3,4,5,6]
+
+// let index = 2
+// console.log(`the array at ${index} is return ${array.at(index)}`)
+
+// Array.prototype.copyWithin()
+
+// arr.copyWithin(target, start, end);*******
+// target: The index to start copying to
+// start: The index to start copying from
+// end: (optional) The index to stop copying from (not included)
+// const array = ["a", "b", "c", "d", "e"];
+// console.log(array.copyWithin(0, 3, 4));
+// Breakdown:
+// Copy from index 3 to index 4 (not including 4)
+
+// So it only copies: "d" (at index 3)
+
+// Paste it starting at index 0
+
+// So it replaces "a" with "d".
+
+// ["d", "b", "c", "d", "e"]
+// "a" → replaced with "d"
+
+// "b", "c", "d", "e" → stay the same
+
+// 📌 Important:
+// It modifies the original array
+// It does not create a new array
+
+// Array.entries()
+
+// const arr = [1,2,3,4,5]
+
+// for(const[index,element] of arr.entries()){
+//   console.log(index,element)
+// }
+
+// index => 0  element => 'a'
+// index => 1  element => 'b'
+// index => 2  element => 'c'
+
+
+//Array.every()
+// 💡 What does .every() do?
+// It checks if every item in an array meets a condition.
+// If all items pass, it returns true.
+// If any one fails, it returns false.
+
+// ✅ Real-Life Scenario: Exam Results Checker
+// 🧠 Imagine:
+// You're a teacher. You want to know if all your students passed an exam (pass mark is 50).
+
+// const scores = [75, 62, 88, 94, 51]; // All above 50
+// 🛠️ Use .every() to check:
+// js
+// Copy
+// Edit
+// const allPassed = scores.every(score => score >= 50);
+// console.log(allPassed); // true
+// 💬 Explanation:
+
+// .every() checks each student's score.
+
+// If all scores are >= 50, it returns true.
+
+// ❌ If One Fails:
+// js
+// Copy
+// Edit
+// const scores = [75, 62, 88, 40, 51];
+
+// const allPassed = scores.every(score => score >= 50);
+// console.log(allPassed); // false
+// Because 40 < 50, not everyone passed.
+
+// ✅ Real App Usage: React Example
+// Let’s say you're building a React app that checks if all tasks are completed:
+
+
+// const tasks = [
+//   { id: 1, title: 'Buy milk', completed: true },
+//   { id: 2, title: 'Do laundry', completed: true },
+//   { id: 3, title: 'Call mom', completed: true },
+// ];
+
+// const allDone = tasks.every(task => task.completed);
+// console.log(allDone); // true
+
+// 🧾 Final Thoughts:
+// Array.prototype.every() is great for:
+
+// Validation (e.g., "Are all fields filled?")
+
+// Status checks (e.g., "Is everything ready?")
+
+// Quality control (e.g., "Are all items in stock?")
+
+// Let me know if you want this in a visual React component!
+
+// const total = function(element,index,value){
+//   return element>= 10
+// }
+
+// console.log([2,3,4,5,6,7].every(total))
+// function isBigEnough(element, index, array) {
+//   return element >= 10;
+// }
+// [12, 5, 8, 130, 44].every(isBigEnough); // false
+// [12, 54, 18, 130, 44].every(isBigEnough); // true
+
+// const isSubset = (array1, array2) =>
+//   array2.every((element) => array1.includes(element));
+
+// console.log(isSubset([1, 2, 3, 4, 5, 6, 7], [5, 7, 6])); // true
+// console.log(isSubset([1, 2, 3, 4, 5, 6, 7], [5, 8, 7])); // false
+
+
+// Array.fill()
+// The fill() method of Array instances changes all elements within a range of
+//  indices in an array to a static value. It returns the modified array.
+
+// It replaces all (or part) of an array with a static value,
+// starting and ending at the positions you define.
+
+// ✅ Real-Life Scenario: Exam Grading Sheet Reset
+// 🧾 Scene:
+// You’re a teacher. You've just created a results sheet for 5 students, but before entering real scores, you want to initialize all their scores to 0.
+
+// 🔧 Example:
+
+// const scores = new Array(5).fill(0);
+// console.log(scores); // [0, 0, 0, 0, 0]
+// 💬 You just filled the list with 0 for each student — like a blank slate.
+
+// ✂️ Partial Fill Scenario
+// 🧾 Scene:
+// Let’s say students 3 to 5 missed the exam and you want to mark just their slots as -1 (absent).
+
+
+// const scores = [85, 90, 0, 0, 0];
+// scores.fill(-1, 2); // Start at index 2
+// console.log(scores); // [85, 90, -1, -1, -1]
+// 🧠 .fill(-1, 2) means:
+
+// Replace from index 2 to end with -1.
+
+// 🧠 Use Cases in Software Development
+// Initializing arrays (e.g., set default values)
+
+// Resetting form states
+
+// Placeholder UI values
+
+// Simulating data for testing
+
+// ✅ In React (Example)
+
+// const placeholders = new Array(3).fill("Loading...");
+// return (
+//   <ul>
+//     {placeholders.map((text, index) => (
+//       <li key={index}>{text}</li>
+//     ))}
+//   </ul>
+// );
+// 📦 Output in UI:
+
+// - Loading...
+// - Loading...
+// - Loading...
+// This is useful for showing a UI while data is being fetched.
+
+
+// const array= [1,2,3,4,5,6,7,8]
+
+// console.log(array.fill(4,7)) (i.e fill 4,in position 7)
+
+// outcome : [1, 2, 3, 4, 5, 6, 4, 8]
+
+
+// const array= [1,2,3,4,5,6,7,8]
+
+// console.log(array.fill(0) (i.e fill 0,in all positions)
+
+// outcome : [0, 0, 0, 0, 0, 0, 0, 8]
+
+
+// const array = [1, 2, 3, 4];
+
+// // Fill with 0 from position 2 until position 4
+// console.log(array.fill(0, 2, 4));
+// // Expected output: Array [1, 2, 0, 0]
+
+// // Fill with 5 from position 1
+// console.log(array.fill(5, 1));
+// // Expected output: Array [1, 5, 5, 5]
+
+// console.log(array.fill(6));
+// // Expected output: Array [6, 6, 6, 6]
+
+
+// Array.filter()
+
+//  Explanation:
+// filter(callbackFn)
+// filter(callbackFn, thisArg)
+// 🔍 Array.prototype.filter() Explained Simply
+// The filter() method creates a new array with only the elements that pass 
+// a test (a function you provide). It doesn’t change the original array.
+
+// const result = array.filter((element) => {
+//   return condition; // true or false
+// });
+// If the function returns true, the element stays. If false, it’s removed.
+
+// ✅ Real-Life Scenario in Software Development (with React Example)
+// 🛍 Scenario: E-commerce Product Filter
+// Imagine you're building a shopping site like Jumia or Amazon, and the user wants to see only in-stock items.
+
+// 🧠 Example Code:
+// const products = [
+//   { id: 1, name: "Laptop", inStock: true },
+//   { id: 2, name: "Phone", inStock: false },
+//   { id: 3, name: "Headphones", inStock: true },
+// ];
+
+// const availableProducts = products.filter(product => product.inStock);
+
+// console.log(availableProducts);
+
+//   { id: 1, name: "Laptop", inStock: true },
+//   { id: 3, name: "Headphones", inStock: true }
+// ]
+// 💻 How This Applies in React
+// In a React component, you might use filter() like this to only display available products:
+
+// function ProductList({ products }) {
+//   const available = products.filter(product => product.inStock);
+
+//   return (
+//     <ul>
+//       {available.map(product => (
+//         <li key={product.id}>{product.name}</li>
+//       ))}
+//     </ul>
+//   );
+// }
+// 🎯 Summary
+// filter() is perfect for search results, filtering UI elements, or data validation.
+
+// It returns a new array — original data stays untouched.
+
+// Used a lot in dashboards, forms, lists, and real-time filtering.
+
+// function value(){
+//   const words = ["spray", "elite", "exuberant", "destruction", "present"];
+
+// const result = words.filter((word) => word.length > 6);
+
+// return result;
+// }
+
+// console.log(value())
+
+// function isBigEnough (){
+//   const filtered = [12,23,13,14,45,67].filter(isBigEnough)
+//   return filtered
+// }
+// console.log(isBigEnough)
+
+// const array = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+
+// function isPrime(n){
+//  if(n < 2){
+//   return false
+//  }
+//  if (n % 2 === 0 ){
+//   return n === 2
+//  }
+//  for()
+// }
+
+
+// Arrayfind()
+
+// const inventory ={
+//   id:1,name:"orange",quantity:3,
+//   id:2,name:"Mango",quantity:4,
+//   id:3,name:"Banana",quantity:5,
+//   id:4,name:"Burry",quantity:6,
+//   id:1,name:"fruit",quantity:3
+// }
+
+// function found(fruits){
+//   return fruits.name === "orange"
+// }
+
+// const isOrange = inventory.find(found)
+
+// const inventory ={
+//   id:1,name:"orange",quantity:3,
+//   id:2,name:"Mango",quantity:4,
+//   id:3,name:"Banana",quantity:5,
+//   id:4,name:"Burry",quantity:6,
+//   id:1,name:"fruit",quantity:3
+// }
+// const found = inventory.find(({name})=> name === "orange")
+
